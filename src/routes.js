@@ -46,6 +46,7 @@ import RTL from "layouts/rtl";
 import Profile from "layouts/profile";
 import SignIn from "layouts/authentication/sign-in";
 import SignUp from "layouts/authentication/sign-up";
+import RoboticsDashboard from "layouts/robotics-dashboard";
 
 // Vision UI Dashboard React icons
 import { IoRocketSharp } from "react-icons/io5";
@@ -55,8 +56,18 @@ import { IoBuild } from "react-icons/io5";
 import { BsCreditCardFill } from "react-icons/bs";
 import { IoStatsChart } from "react-icons/io5";
 import { IoHome } from "react-icons/io5";
+import { IoHardwareChip } from "react-icons/io5";
 
 const routes = [
+  {
+    type: "collapse",
+    name: "Robotics Control",
+    key: "robotics",
+    route: "/robotics",
+    icon: <IoHardwareChip size="15px" color="inherit" />,
+    component: RoboticsDashboard,
+    noCollapse: true,
+  },
   {
     type: "collapse",
     name: "Dashboard",

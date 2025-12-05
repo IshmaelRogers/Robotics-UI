@@ -1,0 +1,332 @@
+/*!
+ * Robotics Dashboard - Custom Styles
+ * VS Code Dark+ inspired theme with TailwindCSS-like utilities
+ */
+
+/* Base variables */
+:root {
+  --robotics-bg-primary: #0d1117;
+  --robotics-bg-secondary: #111827;
+  --robotics-bg-tertiary: #1f2937;
+  --robotics-bg-card: rgba(0, 0, 0, 0.2);
+
+  --robotics-text-primary: #f9fafb;
+  --robotics-text-secondary: #d1d5db;
+  --robotics-text-muted: #6b7280;
+
+  --robotics-border: rgba(255, 255, 255, 0.06);
+  --robotics-border-hover: rgba(255, 255, 255, 0.1);
+
+  --robotics-accent-blue: #3b82f6;
+  --robotics-accent-purple: #8b5cf6;
+  --robotics-accent-green: #22c55e;
+  --robotics-accent-yellow: #eab308;
+  --robotics-accent-red: #ef4444;
+  --robotics-accent-orange: #f97316;
+
+  --robotics-sidebar-width: 320px;
+}
+
+/* Smooth transitions for all interactive elements */
+.robotics-dashboard * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom scrollbar styles */
+.robotics-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.robotics-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 3px;
+}
+
+.robotics-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.robotics-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Status indicator animations */
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes pulse-yellow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(234, 179, 8, 0);
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.status-idle {
+  animation: pulse-green 2s infinite;
+}
+
+.status-working {
+  animation: pulse-yellow 1.5s infinite;
+}
+
+.status-error {
+  animation: pulse-red 1.5s infinite;
+}
+
+/* Spin animation for loading indicators */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Log level colors */
+.log-info { color: var(--robotics-accent-blue); }
+.log-warn { color: var(--robotics-accent-yellow); }
+.log-error { color: var(--robotics-accent-red); }
+.log-debug { color: var(--robotics-accent-purple); }
+.log-success { color: var(--robotics-accent-green); }
+
+/* Agent colors */
+.agent-ros2-control { color: #3b82f6; }
+.agent-behavior-tree { color: #8b5cf6; }
+.agent-nav2 { color: #78716c; }
+.agent-moveit2 { color: #f97316; }
+.agent-cv { color: #22c55e; }
+.agent-integration { color: #eab308; }
+.agent-validation { color: #ef4444; }
+
+/* Task status badges */
+.status-pending {
+  background-color: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+
+.status-assigned {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.status-in-progress {
+  background-color: rgba(234, 179, 8, 0.2);
+  color: #eab308;
+}
+
+.status-completed {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.status-failed {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Card hover effects */
+.robotics-card {
+  background: var(--robotics-bg-card);
+  border: 1px solid var(--robotics-border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.robotics-card:hover {
+  border-color: var(--robotics-border-hover);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.robotics-card.selected {
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* Button styles */
+.robotics-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.robotics-btn-primary {
+  background: var(--robotics-accent-blue);
+  color: white;
+}
+
+.robotics-btn-primary:hover {
+  background: #2563eb;
+}
+
+.robotics-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--robotics-border);
+  color: var(--robotics-text-secondary);
+}
+
+.robotics-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--robotics-border-hover);
+}
+
+.robotics-btn-danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--robotics-accent-red);
+}
+
+.robotics-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Input styles */
+.robotics-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--robotics-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: var(--robotics-text-primary);
+  font-size: 13px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.robotics-input:focus {
+  outline: none;
+  border-color: var(--robotics-accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.robotics-input::placeholder {
+  color: var(--robotics-text-muted);
+}
+
+/* Divider */
+.robotics-divider {
+  height: 1px;
+  background: var(--robotics-border);
+  margin: 1rem 0;
+}
+
+/* Monospace text */
+.robotics-mono {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Fira Mono', 'Droid Sans Mono', 'Source Code Pro', monospace;
+}
+
+/* Truncate text */
+.robotics-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Line clamp */
+.robotics-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Resizable panel handle */
+.resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: var(--robotics-border);
+  transition: background 0.2s ease;
+}
+
+.resize-handle:hover,
+.resize-handle:active {
+  background: var(--robotics-accent-blue);
+}
+
+/* Focus ring */
+.robotics-focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Glass effect */
+.robotics-glass {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Gradient backgrounds */
+.robotics-gradient-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+.robotics-gradient-green {
+  background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+}
+
+/* Status bar */
+.robotics-status-bar {
+  height: 28px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid var(--robotics-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  font-size: 10px;
+  color: var(--robotics-text-muted);
+}
+
+/* Tooltip styles */
+.robotics-tooltip {
+  background: var(--robotics-bg-tertiary);
+  border: 1px solid var(--robotics-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 11px;
+  color: var(--robotics-text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Dialog overlay */
+.robotics-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
+}
